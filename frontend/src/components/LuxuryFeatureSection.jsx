@@ -256,7 +256,7 @@ export default function LuxuryFeatureSection() {
             {/* Now place the two new icons on the same horizontal line as "تسوّق" */}
             <div className="flex items-center gap-2">
               <GlassTile icon={Gift} label="هدايا" color={colors.orange} size="lg" />
-              <GlassTile icon={Percent} label="خصومات" color={colors.green} />
+              <GlassTile icon={Percent} label="خصومات" color={colors.green} size="lg" />
             </div>
           </div>
 
