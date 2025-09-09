@@ -242,7 +242,7 @@ export default function LuxuryFeatureSection() {
                 <Node icon={Layers} label="فئات متعددة" desc="خيارات واسعة" color={colors.purple} backContent={[Wallet, ShoppingBag, Gamepad2]} size="xxl" />
                 <div className="text-[10px] font-semibold text-slate-800 truncate">فئات متعددة</div>
               </div>
-              <div className="relative flex flex-col items-center gap-1">
+              <div ref={categoriesColRef} className="relative flex flex-col items-center gap-1">
                 <div className="relative top-[4px]">
                   <Node icon={Globe2} label="متوافقة عالميا مع أشهر المنصات والمواقع" desc="استخدام عالمي" color={colors.green} size="mdp" />
                 </div>
