@@ -17,8 +17,8 @@ export default defineConfig(({ mode }) => {
       allowedHosts: true,
     },
     esbuild: {
+      jsx: 'automatic',
       loader: 'jsx',
-      include: /src\/.*\.[jt]sx?$/,
     },
     optimizeDeps: {
       esbuildOptions: {
