@@ -166,6 +166,9 @@ export default function LuxuryFeatureSection() {
   const shoppingTileRef = useRef(null);
   const pairRowRef = useRef(null);
   const [pairOffset, setPairOffset] = useState(0);
+  const categoriesColRef = useRef(null);
+  const leftColRef = useRef(null);
+  const [leftOffset, setLeftOffset] = useState(0);
 
   useEffect(() => {
     const align = () => {
