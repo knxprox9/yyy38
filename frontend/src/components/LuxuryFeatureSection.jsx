@@ -250,10 +250,10 @@ export default function LuxuryFeatureSection() {
           <div className="flex flex-col items-center gap-2">
             {/* Reserve vertical space equal to first two tiles for perfect row alignment */}
             <div className="invisible">
-              <GlassTile icon={Wallet} label="مالية" color={colors.blue} />
+              <GlassTile icon={Wallet} label="مالية" color={colors.blue} size="lg" />
             </div>
             <div className="invisible">
-              <GlassTile icon={Gamepad2} label="ألعاب" color={colors.purple} />
+              <GlassTile icon={Gamepad2} label="ألعاب" color={colors.purple} size="lg" />
             </div>
             {/* Now place the two new icons on the same horizontal line as "تسوّق" */}
             <div className="flex items-center gap-2">
