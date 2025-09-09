@@ -171,7 +171,7 @@ export default function LuxuryFeatureSection() {
   const [leftOffset, setLeftOffset] = useState(0);
   const giftTileRef = useRef(null);
   const discountTileRef = useRef(null);
-  const [giftOffset, setGiftOffset] = useState(0);
+  const [giftLeft, setGiftLeft] = useState(0);
 
   useEffect(() => {
     const align = () => {
