@@ -176,6 +176,16 @@ export default function LuxuryFeatureSection() {
   useEffect(() => {
     const align = () => {
       if (!shoppingTileRef.current || !pairRowRef.current) return;
+      // center Gift between Shopping and Discount
+      if (shoppingTileRef.current && giftTileRef.current && discountTileRef.current) {
+        const s = shoppingTileRef.current.getBoundingClientRect();
+        const g = giftTileRef.current.getBoundingClientRect();
+        const d = discountTileRef.current.getBoundingClientRect();
+        const mid = (s.left + s.width / 2 + d.left + d.width / 2) / 2;
+        const giftCenter = g.left + g.width / 2;
+        setGiftOffset(Math.round(mid - giftCenter));
+      }
+
       const s = shoppingTileRef.current.getBoundingClientRect();
       const p = pairRowRef.current.getBoundingClientRect();
       const dy = Math.round((s.top + s.height / 2) - (p.top + p.height / 2));
