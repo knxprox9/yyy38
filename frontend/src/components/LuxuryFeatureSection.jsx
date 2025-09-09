@@ -288,8 +288,8 @@ export default function LuxuryFeatureSection() {
 
       {/* Secondary Row - align columns under Nodes */}
       <div className="mt-3">
-        <div className="px-3 grid grid-cols-2 gap-4 items-start">
-          {/* Column under "فئات متعددة" */}
+        <div className="px-3 grid grid-cols-3 gap-4 items-start">
+          {/* Left column under "فئات متعددة" */}
           <div ref={leftColRef} className="flex flex-col items-center gap-2" style={{ transform: `translateX(${leftOffset}px)` }}>
             <GlassTile icon={Wallet} label="مالية" color={colors.blue} size="lg" />
             <GlassTile icon={Gamepad2} label="ألعاب" color={colors.purple} size="lg" />
@@ -298,27 +298,31 @@ export default function LuxuryFeatureSection() {
             </div>
           </div>
 
-          {/* Middle column below "توافق عالمي" - gifts and discounts aligned with Shopping */}
+          {/* Middle column - Gift centered between Shopping and Discount via equal-width columns */}
           <div className="flex flex-col items-center gap-2">
-            {/* Reserve vertical space equal to first two tiles for perfect row alignment */}
             <div className="invisible">
               <GlassTile icon={Wallet} label="مالية" color={colors.blue} size="lg" />
             </div>
             <div className="invisible">
               <GlassTile icon={Gamepad2} label="ألعاب" color={colors.purple} size="lg" />
             </div>
-            {/* Now place the two new icons on the same horizontal line as "تسوّق" */}
-            <div ref={pairRowRef} className="flex items-center gap-2" style={{ transform: `translateY(${pairOffset}px)` }}>
-              <div className="relative" ref={giftTileRef} style={{ left: `${giftLeft}px` }}>
-                <GlassTile icon={Gift} label="هدايا" color={colors.orange} size="lg" />
-              </div>
-              <div className="relative" ref={discountTileRef}>
-                <GlassTile icon={Percent} label="خصومات" color={colors.green} size="lg" />
-              </div>
+            <div>
+              <GlassTile icon={Gift} label="هدايا" color={colors.orange} size="lg" />
             </div>
           </div>
 
-          {/* Column previously under "باقات" removed as requested */}
+          {/* Right column - Discount */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="invisible">
+              <GlassTile icon={Wallet} label="مالية" color={colors.blue} size="lg" />
+            </div>
+            <div className="invisible">
+              <GlassTile icon={Gamepad2} label="ألعاب" color={colors.purple} size="lg" />
+            </div>
+            <div>
+              <GlassTile icon={Percent} label="خصومات" color={colors.green} size="lg" />
+            </div>
+          </div>
         </div>
       </div>
 
