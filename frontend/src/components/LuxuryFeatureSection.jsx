@@ -308,8 +308,12 @@ export default function LuxuryFeatureSection() {
             </div>
             {/* Now place the two new icons on the same horizontal line as "تسوّق" */}
             <div ref={pairRowRef} className="flex items-center gap-2" style={{ transform: `translateY(${pairOffset}px)` }}>
-              <GlassTile icon={Gift} label="هدايا" color={colors.orange} size="lg" />
-              <GlassTile icon={Percent} label="خصومات" color={colors.green} size="lg" />
+              <div ref={giftTileRef} style={{ transform: `translateX(${giftOffset}px)` }}>
+                <GlassTile icon={Gift} label="هدايا" color={colors.orange} size="lg" />
+              </div>
+              <div ref={discountTileRef}>
+                <GlassTile icon={Percent} label="خصومات" color={colors.green} size="lg" />
+              </div>
             </div>
           </div>
 
