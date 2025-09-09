@@ -162,6 +162,31 @@ const colors = {
 };
 
 export default function LuxuryFeatureSection() {
+  const shoppingTileRef = useRef(null);
+  const pairRowRef = useRef(null);
+  const [pairOffset, setPairOffset] = useState(0);
+
+  useEffect(() => {
+    const align = () => {
+      if (!shoppingTileRef.current || !pairRowRef.current) return;
+      const s = shoppingTileRef.current.getBoundingClientRect();
+      const p = pairRowRef.current.getBoundingClientRect();
+      const dy = Math.round((s.top + s.height / 2) - (p.top + p.height / 2));
+      setPairOffset(dy);
+    };
+    align();
+    const ro = new ResizeObserver(() => align());
+    if (shoppingTileRef.current) ro.observe(shoppingTileRef.current);
+    if (pairRowRef.current) ro.observe(pairRowRef.current);
+    window.addEventListener('resize', align);
+    const id = setTimeout(align, 0);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('resize', align);
+      ro.disconnect();
+    };
+  }, []);
+
   return (
     <div className="w-full" dir="rtl">
       {/* Holographic shimmer background behind rail */}
