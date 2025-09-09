@@ -139,10 +139,12 @@ const Node = ({ icon: Icon, label, desc, color, backContent, size = "md" }) => {
 
 const GlassTile = ({ icon: Icon, label, color, size = "sm" }) => {
   const sizeMap = { sm: "h-3 w-3", md: "h-4 w-4", lg: "h-5 w-5" };
+  const containerSizeMap = { sm: "h-[18px] w-[18px]", md: "h-5 w-5", lg: "h-6 w-6" };
   const iconSize = sizeMap[size] || sizeMap.sm;
+  const containerSize = containerSizeMap[size] || containerSizeMap.sm;
   return (
     <div className="glass-tile-clean group relative w-full px-1 py-1 text-center bg-transparent">
-      <div className="mx-auto mb-1 flex h-[18px] w-[18px] items-center justify-center">
+      <div className={cn("mx-auto mb-1 flex items-center justify-center", containerSize)}>
         <Icon className={cn(iconSize, color.icon)} />
       </div>
       <div className="text-[10px] font-semibold text-slate-700 truncate" dir="rtl">
