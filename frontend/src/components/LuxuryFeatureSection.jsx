@@ -138,7 +138,7 @@ const Node = ({ icon: Icon, label, desc, color, backContent, size = "md" }) => {
 };
 
 const GlassTile = ({ icon: Icon, label, color, size = "sm" }) => {
-  const sizeMap = { sm: "h-3 w-3", md: "h-4 w-4", lg: "h-5 w-5" };
+  const sizeMap = { sm: "h-3 w-3", md: "h-4 w-4", lg: "h-6 w-6" };
   const containerSizeMap = { sm: "h-[18px] w-[18px]", md: "h-5 w-5", lg: "h-6 w-6" };
   const iconSize = sizeMap[size] || sizeMap.sm;
   const containerSize = containerSizeMap[size] || containerSizeMap.sm;
