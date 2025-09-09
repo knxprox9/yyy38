@@ -181,9 +181,10 @@ export default function LuxuryFeatureSection() {
         const s = shoppingTileRef.current.getBoundingClientRect();
         const g = giftTileRef.current.getBoundingClientRect();
         const d = discountTileRef.current.getBoundingClientRect();
-        const mid = (s.left + s.width / 2 + d.left + d.width / 2) / 2;
-        const giftCenter = g.left + g.width / 2;
-        setGiftOffset(Math.round(mid - giftCenter));
+        // place Gift at the mid X between Shopping and Discount WITHOUT overlapping by keeping equal gaps
+        const targetCenter = (s.left + s.width / 2 + d.left + d.width / 2) / 2;
+        const newLeft = Math.round(targetCenter - g.width / 2);
+        setGiftLeft(newLeft - g.left);
       }
 
       const s = shoppingTileRef.current.getBoundingClientRect();
