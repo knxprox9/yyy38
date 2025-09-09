@@ -177,6 +177,13 @@ export default function LuxuryFeatureSection() {
       const p = pairRowRef.current.getBoundingClientRect();
       const dy = Math.round((s.top + s.height / 2) - (p.top + p.height / 2));
       setPairOffset(dy);
+
+      if (categoriesColRef.current && leftColRef.current) {
+        const cat = categoriesColRef.current.getBoundingClientRect();
+        const left = leftColRef.current.getBoundingClientRect();
+        const dx = Math.round((cat.left + cat.width / 2) - (left.left + left.width / 2));
+        setLeftOffset(dx);
+      }
     };
     align();
     const ro = new ResizeObserver(() => align());
